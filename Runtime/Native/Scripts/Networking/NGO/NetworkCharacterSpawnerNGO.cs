@@ -135,7 +135,7 @@ namespace Meta.XR.Movement.Networking.NGO
             SpawnCharacterServerRpc(metaId, SelectedCharacterIndex);
         }
 
-        [Rpc(SendTo.Server, RequireOwnership = false)]
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
         private void SpawnCharacterServerRpc(ulong metaId, int characterId, RpcParams rpcParams = default)
         {
             var owningId = rpcParams.Receive.SenderClientId;
